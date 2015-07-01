@@ -15,9 +15,11 @@ ______
 _______
 -post: *String* 
 >information about position in the company
+
 ______
 -role: *String*
 >Admin or user
+
 ______
 -ration: *double*
 _______
@@ -27,10 +29,13 @@ ______
 ______
 -login: *String*
 >email of User
+
 _____
 -password: *String*
->Save hesh
+>Hesh
+
 ______
 -foto: *URL*
 >URL of foto
+
 ________
