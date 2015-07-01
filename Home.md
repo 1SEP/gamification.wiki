@@ -23,9 +23,9 @@ ______
 ______
 -ration: *double*
 _______
--publicTasks: *public ArrayList of objects tasks?*
+-publicTasks: *public ArrayList of objects tasks*
 ______
--privateTasks: *private ArrayList of objects tasks?*
+-privateTasks: *private ArrayList of objects tasks*
 ______
 -login: *String*
 >email of User
