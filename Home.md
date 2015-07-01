@@ -13,8 +13,7 @@ ____________
 
 -age: *int*
 
--post: *String*
->information about position in the company
+-post: *String* >information about position in the company
 
 -role: *String*
 >Admin or user
