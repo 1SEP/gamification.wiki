@@ -1,13 +1,18 @@
 Welcome to the gamification wiki!
 ================================
 
-Class User
-__________
+##Class User
+____________
 -id: *int*
+
 -name: *String*
+
 -surnsme: *String*
+
 -patronoymic: *String*
+
 -age: *int*
+
 -post: *String*
 >information about position in the company
 
@@ -15,8 +20,11 @@ __________
 >Admin or user
 
 -ration: *double*
+
 -publicTasks: *public ArrayList of objects tasks?*
+
 -privateTasks: *private ArrayList of objects tasks?*
+
 -login: *String*
 >email of User
 
