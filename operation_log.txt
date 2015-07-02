@@ -1,0 +1,29 @@
+[8844:980:0702/185332:VERBOSE1:crash_service_main.cc(68)] Session start. cmdline is [--reporter-url=http://54.249.141.255:1127/post --application-name=Atom --v=1]
+[8844:980:0702/185333:VERBOSE1:crash_service.cc(133)] window handle is 0008051C
+[8844:980:0702/185333:VERBOSE1:crash_service.cc(279)] pipe name is \\.\pipe\Atom Crash Service
+dumps at 
+[8844:980:0702/185333:VERBOSE1:crash_service.cc(283)] checkpoint is crash_checkpoint.txt
+server is http://54.249.141.255:1127/post
+maximum 128 reports/day
+reporter is atom-shell-crash-service
+[8844:980:0702/185333:VERBOSE1:crash_service_main.cc(83)] Ready to process crash requests
+[8844:4576:0702/185333:VERBOSE1:crash_service.cc(313)] client start. pid = 6540
+[8844:4576:0702/185340:VERBOSE1:crash_service.cc(313)] client start. pid = 4936
+[3512:8164:0702/185340:VERBOSE1:crash_service_main.cc(68)] Session start. cmdline is [--reporter-url=http://54.249.141.255:1127/post --application-name=Atom --v=1]
+[3512:8164:0702/185340:VERBOSE1:crash_service.cc(133)] window handle is 0002055C
+[3512:8164:0702/185340:VERBOSE1:crash_service.cc(279)] pipe name is \\.\pipe\Atom Crash Service
+dumps at 
+[3512:8164:0702/185340:VERBOSE1:crash_service.cc(283)] checkpoint is crash_checkpoint.txt
+server is http://54.249.141.255:1127/post
+maximum 128 reports/day
+reporter is atom-shell-crash-service
+[3512:8164:0702/185340:ERROR:crash_service.cc(290)] could not start dumper
+[8844:6348:0702/185831:VERBOSE1:crash_service.cc(321)] client end. pid = 4936
+[8844:6348:0702/185832:VERBOSE1:crash_service.cc(321)] client end. pid = 6540
+[8844:6348:0702/185833:VERBOSE1:crash_service.cc(342)] zero clients. exiting
+[8844:980:0702/185833:VERBOSE1:crash_service.cc(480)] session ending..
+[8844:980:0702/185833:VERBOSE1:crash_service.cc(485)] clients connected :2
+clients terminated :2
+dumps serviced :0
+dumps reported :0
+[8844:980:0702/185833:VERBOSE1:crash_service_main.cc(88)] Session end. return code is 0
