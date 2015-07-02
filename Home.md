@@ -7,7 +7,7 @@ ____________
 ______
 -name: *String*
 _______
--surnsme: *String*
+-surname: *String*
 ______
 -patronoymic: *String*
 ______
@@ -32,7 +32,7 @@ ______
 
 _____
 -password: *String*
->Hesh
+>Hash
 
 ______
 -foto: *URL*
