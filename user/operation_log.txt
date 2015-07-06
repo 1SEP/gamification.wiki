@@ -16,3 +16,21 @@ server is http://54.249.141.255:1127/post
 maximum 128 reports/day
 reporter is atom-shell-crash-service
 [7392:2248:0706/152511:ERROR:crash_service.cc(290)] could not start dumper
+[6992:8840:0706/153432:VERBOSE1:crash_service_main.cc(68)] Session start. cmdline is [--reporter-url=http://54.249.141.255:1127/post --application-name=Atom --v=1]
+[6992:8840:0706/153432:VERBOSE1:crash_service.cc(133)] window handle is 002404A8
+[6992:8840:0706/153432:VERBOSE1:crash_service.cc(279)] pipe name is \\.\pipe\Atom Crash Service
+dumps at 
+[6992:8840:0706/153432:VERBOSE1:crash_service.cc(283)] checkpoint is crash_checkpoint.txt
+server is http://54.249.141.255:1127/post
+maximum 128 reports/day
+reporter is atom-shell-crash-service
+[6992:8840:0706/153432:ERROR:crash_service.cc(290)] could not start dumper
+[6048:3236:0706/153435:VERBOSE1:crash_service_main.cc(68)] Session start. cmdline is [--reporter-url=http://54.249.141.255:1127/post --application-name=Atom --v=1]
+[6048:3236:0706/153435:VERBOSE1:crash_service.cc(133)] window handle is 001F037C
+[6048:3236:0706/153435:VERBOSE1:crash_service.cc(279)] pipe name is \\.\pipe\Atom Crash Service
+dumps at 
+[6048:3236:0706/153435:VERBOSE1:crash_service.cc(283)] checkpoint is crash_checkpoint.txt
+server is http://54.249.141.255:1127/post
+maximum 128 reports/day
+reporter is atom-shell-crash-service
+[6048:3236:0706/153435:ERROR:crash_service.cc(290)] could not start dumper
