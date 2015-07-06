@@ -3,6 +3,7 @@
 
 
 @Post /tasks/1
+
 ```
 {
   "userId": "1",
@@ -12,6 +13,8 @@
 
 
 @Get /tasks/1.json
+
+```
 {
   "id": "1",
   "privated": "true",
@@ -37,6 +40,7 @@
 
 
 @Delete /task/1
+
 ```
 {
   "userId": "1",
