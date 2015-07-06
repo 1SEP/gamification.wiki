@@ -2,7 +2,7 @@
 ##Запрос
 ```
 #!HTML
-POST: /logIn
+POST: /signIn
 ```
 
 ##Пример тела запроса
@@ -11,7 +11,7 @@ POST: /logIn
 ```json
 {
   "email": "named@example.com",
-  "password": "aasdwqeqwea"  
+  "password": "1488228FYM"  
 }
 ```
 
@@ -41,13 +41,13 @@ POST: /logIn
           "passwordHash": "aasdwqeqwea",
         },
         "PersonInfo": {
-          "firstName": "Иван",
-          "lastName": "Иванов",
-          "patronymic": "Иванович",
-          "birthday": "10.02.1997",
+          "firstName": "Big",
+          "lastName": "Russian",
+          "patronymic": "Boss",
+          "birthday": "10.02.1987",
           "posts": {
             "id": 6,
-            "name": "big boss",
+            "name": "Big Russian Boss",
             "description": "very good job",
           },
           "role":"user",
