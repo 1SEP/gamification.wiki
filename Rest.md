@@ -6,10 +6,10 @@
 
 ```json
 {
-{
-  "userId": "1",
-  "taskId": "1"
-}
+  {
+    "userId": "1",
+    "taskId": "1"
+  }
 }
 ```
 
