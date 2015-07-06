@@ -228,3 +228,5 @@ reporter is atom-shell-crash-service
 [3660:5892:0706/182000:VERBOSE1:crash_service.cc(321)] client end. pid = 3796
 [3660:5424:0706/182517:VERBOSE1:crash_service.cc(313)] client start. pid = 6164
 [3660:4748:0706/182518:VERBOSE1:crash_service.cc(321)] client end. pid = 6164
+[3660:5424:0706/185101:VERBOSE1:crash_service.cc(313)] client start. pid = 4660
+[3660:4064:0706/185102:VERBOSE1:crash_service.cc(321)] client end. pid = 4660
