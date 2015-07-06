@@ -22,7 +22,12 @@
   "privated": "true",
   "description": "написать контроллеры",
   "dueDate": "03.04.1994",
-  "steps": "1",
+  "steps": {
+    "id": "1",
+    "taskId": "1",
+    "description": "написать контроллер",
+    "finished": "false"
+  },
   "finished": "true"
 }
 ```
@@ -36,7 +41,12 @@
   "privated": "true",
   "description": "написать контроллеры",
   "dueDate": "03.04.1994",
-  "steps": "1",
+  "steps": {
+    "id": "1",
+    "taskId": "1",
+    "description": "написать контроллер",
+    "finished": "false"
+  },
   "finished": "true"
 }
 ```
@@ -64,7 +74,12 @@
   "privated": "true",
   "description": "написать контроллеры",
   "dueDate": "03.04.1994",
-  "steps": "1",
+  "steps": {
+    "id": "1",
+    "taskId": "1",
+    "description": "написать контроллер",
+    "finished": "false"
+  },
   "finished": "true"
 }
 ```
@@ -80,7 +95,12 @@
   "privated": "true",
   "description": "написать контроллеры",
   "dueDate": "03.04.1994",
-  "steps": "1",
+  "steps": {
+    "id": "1",
+    "taskId": "1",
+    "description": "написать контроллер",
+    "finished": "false"
+  },
   "finished": "true"
 }
 ```
@@ -94,7 +114,12 @@
   "privated": "true",
   "description": "написать контроллеры",
   "dueDate": "03.04.1994",
-  "steps": "1",
+  "steps": {
+    "id": "1",
+    "taskId": "1",
+    "description": "написать контроллер",
+    "finished": "false"
+  },
   "finished": "true"
 }
 ```
