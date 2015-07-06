@@ -44,7 +44,7 @@ POST: /signIn
           "firstName": "Big",
           "lastName": "Russian",
           "patronymic": "Boss",
-          "birthday": "10.02.1997",
+          "birthday": "10.02.1987",
           "posts": {
             "id": 6,
             "name": "Big Russian Boss",
