@@ -4,10 +4,11 @@
 
 @Post /tasks/1
 
-```
+```json{
 {
   "userId": "1",
   "taskId": "1"
+}
 }
 ```
 
