@@ -54,11 +54,11 @@ Get: api/v1/user/1.json?authToken=1234n45n
 }
 ```
 
-<<<<<<< HEAD
 ## Удаление пользователя по id
 ```
 #!html
-DELETE: /user/1.json?authToken=1T2O3K4E5N
+DELETE:
+api/v1/user/1.json?authToken=1T2O3K4E5N
 ```
 
 
@@ -114,7 +114,8 @@ DELETE: /user/1.json?authToken=1T2O3K4E5N
 
 * **AuthorizationException** - ошибка доступа
 * **UserNotFoundException** - пользователь не найден
-* **PermissionsException** - не хватает привелегий
+* **PermissionsException** - не хватает привилегий
+
 =======
 
 
