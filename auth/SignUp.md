@@ -14,7 +14,7 @@ POST: /users
 {
     "authData": {
       "email": "named@example.com",
-      "password": "aasdwqeqwea",
+      "passwordHash": "vgkdht626",
     },
     "PersonInfo": {
       "firstName": "Иван",
@@ -32,7 +32,7 @@ POST: /users
 }
 ```
 ####Примечание
-**password** - не захешированный пароль, который в дальнейшем хешируеться и сохраняеться в **passwordHash** созданной сущности authData.
+**password** - не захешированный пароль, который в дальнейшем хешируеться и сохраняется в **passwordHash** созданной сущности authData.
 ##Ответ сервера
 ### Статусы
 * **201** - Пользователь удачно зарегистрирован (запись создана).
@@ -52,7 +52,6 @@ POST: /users
     "data":{
         "authData": {
             "email": "named@example.com",
-            "passwordHash": "aasdwqeqwea",
           },
           "PersonInfo": {
             "firstName": "Иван",
@@ -82,7 +81,6 @@ POST: /users
     "data": {
       "authData": {
           "email": "named@example.com",
-          "passwordHash": "aasdwqeqwea",
         },
         "PersonInfo": {
           "firstName": "Иван",
