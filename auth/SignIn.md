@@ -2,26 +2,18 @@
 ##Запрос
 ```
 #!HTML
-POST: /signIn
+POST: /sign_in
+email: named@example.com
+password: 1488228FYM
 ```
-
-##Пример тела запроса
-
-
-```json
-{
-  "email": "named@example.com",
-  "password": "1488228FYM"  
-}
-```
-
+Пример тело запроса отсутствует
 
 ####Примечание
-**password** - не захешированный пароль, который в дальнейшем хешируеться и сравниваеться с хешпаролем хранящимся в **passwordHash** сущности authData.
+**password** - не захешированный пароль, который в дальнейшем хешируеться и сравнивается с хешпаролем хранящимся в **passwordHash** сущности authData.
 
 
 
-##Ответ сервера
+##Ответ сервера в формате json
 ### Статусы
 * **200** - Авторизация прошла удачно.
 * **400** - Ошибка авторизации.
@@ -38,7 +30,6 @@ POST: /signIn
 
       "authData": {
           "email": "named@example.com",
-          "passwordHash": "aasdwqeqwea",
         },
         "PersonInfo": {
           "firstName": "Big",
