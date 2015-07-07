@@ -252,6 +252,7 @@ GET /tasks.json/filter=privated
         }
 }
 ```
+<<<<<<< HEAD
 ### Тело ответа с ошибкой:
 ```json
 {
@@ -261,6 +262,12 @@ GET /tasks.json/filter=privated
     "message": "description error",
   }
 }
+=======
+
+### Получить список задач по дате.
+
+@Get /tasks/1.json?dueData=03.04.1994
+>>>>>>> aeea40da8a1ee9045441fe14833403eb13a86b9e
 ```
 
 ## Получить список задач по фильтру finished.
