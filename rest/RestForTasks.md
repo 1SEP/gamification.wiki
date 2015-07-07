@@ -29,16 +29,15 @@ POST /tasks/assignments
 }
 ```
 ### Тело ответа с ошибкой
+```json
 {
   "meta":{
-    "code": "200",
-    "status": "success",
-  },
-  "data": {
-    "userId": "1",
-    "taskId": "1"
+    "code": 401,
+    "status":"error",
+    "message": "description error",
   }
 }
+```
 ### Получить список задач
 ###Запрос:
 GET /tasks/1
@@ -58,15 +57,15 @@ GET /tasks/1
     },
   "finished": "true"
   }
-  ```
+```
 
-  ### Ответ сервера
+### Ответ сервера
   Статусы:
   * **200** - Запрос прошел удачно
   * **401** - Не авторизирован
   * **403** - Нет прав доступа
 
-  ### Тело ответа
+### Тело ответа
 ```json
 {  
   "meta":{
@@ -97,10 +96,10 @@ GET /tasks/1
     "message": "description error",
   }
 }
+
 ```
 ### Обновить задачи
-
-@Put /tasks/1
+PUT /tasks/1
 ```json
 {  
   "meta":{
