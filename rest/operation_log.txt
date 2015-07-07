@@ -1,7 +1,7 @@
 [5760:5680:0707/003140:VERBOSE1:crash_service_main.cc(68)] Session start. cmdline is [--reporter-url=http://54.249.141.255:1127/post --application-name=Atom --v=1]
 [5760:5680:0707/003140:VERBOSE1:crash_service.cc(133)] window handle is 00040662
 [5760:5680:0707/003140:VERBOSE1:crash_service.cc(279)] pipe name is \\.\pipe\Atom Crash Service
-dumps at 
+dumps at
 [5760:5680:0707/003140:VERBOSE1:crash_service.cc(283)] checkpoint is crash_checkpoint.txt
 server is http://54.249.141.255:1127/post
 maximum 128 reports/day
@@ -12,7 +12,7 @@ reporter is atom-shell-crash-service
 [5108:884:0707/003142:VERBOSE1:crash_service_main.cc(68)] Session start. cmdline is [--reporter-url=http://54.249.141.255:1127/post --application-name=Atom --v=1]
 [5108:884:0707/003142:VERBOSE1:crash_service.cc(133)] window handle is 000106A4
 [5108:884:0707/003142:VERBOSE1:crash_service.cc(279)] pipe name is \\.\pipe\Atom Crash Service
-dumps at 
+dumps at
 [5108:884:0707/003142:VERBOSE1:crash_service.cc(283)] checkpoint is crash_checkpoint.txt
 server is http://54.249.141.255:1127/post
 maximum 128 reports/day
@@ -30,7 +30,7 @@ dumps reported :0
 [8200:8456:0707/003251:VERBOSE1:crash_service_main.cc(68)] Session start. cmdline is [--reporter-url=http://54.249.141.255:1127/post --application-name=Atom --v=1]
 [8200:8456:0707/003251:VERBOSE1:crash_service.cc(133)] window handle is 00030724
 [8200:8456:0707/003251:VERBOSE1:crash_service.cc(279)] pipe name is \\.\pipe\Atom Crash Service
-dumps at 
+dumps at
 [8200:8456:0707/003251:VERBOSE1:crash_service.cc(283)] checkpoint is crash_checkpoint.txt
 server is http://54.249.141.255:1127/post
 maximum 128 reports/day
@@ -41,7 +41,7 @@ reporter is atom-shell-crash-service
 [5332:3112:0707/003253:VERBOSE1:crash_service_main.cc(68)] Session start. cmdline is [--reporter-url=http://54.249.141.255:1127/post --application-name=Atom --v=1]
 [5332:3112:0707/003253:VERBOSE1:crash_service.cc(133)] window handle is 0001073A
 [5332:3112:0707/003253:VERBOSE1:crash_service.cc(279)] pipe name is \\.\pipe\Atom Crash Service
-dumps at 
+dumps at
 [5332:3112:0707/003253:VERBOSE1:crash_service.cc(283)] checkpoint is crash_checkpoint.txt
 server is http://54.249.141.255:1127/post
 maximum 128 reports/day
@@ -59,7 +59,7 @@ dumps reported :0
 [4876:6452:0707/095738:VERBOSE1:crash_service_main.cc(68)] Session start. cmdline is [--reporter-url=http://54.249.141.255:1127/post --application-name=Atom --v=1]
 [4876:6452:0707/095738:VERBOSE1:crash_service.cc(133)] window handle is 000403F2
 [4876:6452:0707/095738:VERBOSE1:crash_service.cc(279)] pipe name is \\.\pipe\Atom Crash Service
-dumps at 
+dumps at
 [4876:6452:0707/095738:VERBOSE1:crash_service.cc(283)] checkpoint is crash_checkpoint.txt
 server is http://54.249.141.255:1127/post
 maximum 128 reports/day
@@ -70,7 +70,7 @@ reporter is atom-shell-crash-service
 [6800:8416:0707/095747:VERBOSE1:crash_service_main.cc(68)] Session start. cmdline is [--reporter-url=http://54.249.141.255:1127/post --application-name=Atom --v=1]
 [6800:8416:0707/095747:VERBOSE1:crash_service.cc(133)] window handle is 00090398
 [6800:8416:0707/095747:VERBOSE1:crash_service.cc(279)] pipe name is \\.\pipe\Atom Crash Service
-dumps at 
+dumps at
 [6800:8416:0707/095747:VERBOSE1:crash_service.cc(283)] checkpoint is crash_checkpoint.txt
 server is http://54.249.141.255:1127/post
 maximum 128 reports/day
@@ -82,7 +82,7 @@ reporter is atom-shell-crash-service
 [6400:6980:0707/104134:VERBOSE1:crash_service_main.cc(68)] Session start. cmdline is [--reporter-url=http://54.249.141.255:1127/post --application-name=Atom --v=1]
 [6400:6980:0707/104134:VERBOSE1:crash_service.cc(133)] window handle is 001C03D0
 [6400:6980:0707/104134:VERBOSE1:crash_service.cc(279)] pipe name is \\.\pipe\Atom Crash Service
-dumps at 
+dumps at
 [6400:6980:0707/104134:VERBOSE1:crash_service.cc(283)] checkpoint is crash_checkpoint.txt
 server is http://54.249.141.255:1127/post
 maximum 128 reports/day

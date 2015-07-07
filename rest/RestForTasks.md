@@ -1,4 +1,4 @@
-## Добавление задачи:
+## Добавление задачи
 ###Запрос:
 POST /tasks/assignments
 
@@ -14,8 +14,9 @@ POST /tasks/assignments
 * **200** - Запрос прошел удачно
 * **401** - Не авторизирован
 * **403** - Нет прав доступа
+* **404** - Запрос некорректен
 
-### Тело ответа без ошибки
+### Тело ответа без ошибки:
 ```json
 {
   "meta":{
@@ -28,7 +29,7 @@ POST /tasks/assignments
   }
 }
 ```
-### Тело ответа с ошибкой
+### Тело ответа с ошибкой:
 ```json
 {
   "meta":{
@@ -38,11 +39,11 @@ POST /tasks/assignments
   }
 }
 ```
-### Получить список задач
+## Получить задачу по id
 ###Запрос:
 GET /tasks/1
 
-### Тело запроса
+### Тело запроса:
 ```json
 {
   "id": "1",
@@ -64,8 +65,9 @@ GET /tasks/1
   * **200** - Запрос прошел удачно
   * **401** - Не авторизирован
   * **403** - Нет прав доступа
+  * **404** - Запрос некорректен
 
-### Тело ответа
+### Тело ответа без ошибки:
 ```json
 {  
   "meta":{
@@ -87,7 +89,7 @@ GET /tasks/1
         }
 }
 ```
-#### Пример ответа с ошибкой
+### Тело ответа с ошибкой:
 ```json
 {
   "meta":{
@@ -98,8 +100,35 @@ GET /tasks/1
 }
 
 ```
-### Обновить задачи
+## Обновить задачи
+### Запрос:
 PUT /tasks/1
+
+### Тело запроса:
+```json
+{
+  "id": "1",
+  "privated": "true",
+  "description": "написать контроллеры",
+  "dueDate": "03.04.1994",
+  "steps": {
+      "id": "1",
+      "taskId": "1",
+      "description": "написать контроллер",
+      "finished": "false"
+    },
+  "finished": "true"
+}
+```
+
+### Ответ сервера
+  Статусы:
+  * **200** - Запрос прошел удачно
+  * **401** - Не авторизирован
+  * **403** - Нет прав доступа
+  * **404** - Запрос некорректен
+
+### Тело ответа сервера без ошибки:  
 ```json
 {  
   "meta":{
@@ -121,28 +150,63 @@ PUT /tasks/1
         }
 }
 ```
+### Тело ответа с ошибкой:
+```json
+{
+  "meta":{
+    "code": 401,
+    "status":"error",
+    "message": "description error",
+  }
+}
+```
 
-### Удалить задачи
+## Удалить задачи
 
-@Delete /task/1
+DELETE /task/1
 
+### Тело запроса:
+```json
+{
+  "userId": "1",
+  "taskId": "1"
+}
+```
+### Ответ сервера
+Статусы:
+* **200** - Запрос прошел удачно
+* **401** - Не авторизирован
+* **403** - Нет прав доступа
+* **404** - Запрос некорректен
+
+### Тело ответа без ошибки:
 ```json
 {
   "meta":{
     "code": "200",
     "status": "success",
   },
+   "data": {
   "userId": "1",
-  "taskId": "1"
+  "taskId": "1",
+  }
+}
+```
+### Тело ответа с ошибкой:
+```json
+{
+  "meta":{
+    "code": 401,
+    "status":"error",
+    "message": "description error",
+  }
 }
 ```
 
-
-### Получить список задач по фильтру privated.
-
-Значения могут быть равными true или false
-
-@Get /tasks/1.json?privated=true
+## Получить задачи по фильтрe privated.
+### Запрос:
+GET /tasks.json/filter=privated
+### Тело запроса:
 ```json
 {
   "id": "1",
@@ -150,20 +214,120 @@ PUT /tasks/1
   "description": "написать контроллеры",
   "dueDate": "03.04.1994",
   "steps": {
-    "id": "1",
-    "taskId": "1",
-    "description": "написать контроллер",
-    "finished": "false"
+      "id": "1",
+      "taskId": "1",
+      "description": "написать контроллер",
+      "finished": "false"
+    },
+  "finished": "false"
+  }
+```
+
+### Ответ сервера
+  Статусы:
+  * **200** - Запрос прошел удачно
+  * **401** - Не авторизирован
+  * **403** - Нет прав доступа
+  * **404** - Запрос некорректен
+
+### Тело ответа без ошибки:
+```json
+{  
+  "meta":{
+    "code": "200",
+    "status": "success",
   },
-  "finished": "true"
+"data":{
+        "id": "1",
+        "privated": "true",
+        "description": "написать контроллеры",
+        "dueDate": "03.04.1994",
+        "steps": {
+          "id": "1",
+          "taskId": "1",
+          "description": "написать контроллер",
+          "finished": "false"
+        },
+        "finished": "false"
+        }
+}
+```
+### Тело ответа с ошибкой:
+```json
+{
+  "meta":{
+    "code": 401,
+    "status":"error",
+    "message": "description error",
+  }
 }
 ```
 
-### Получить список задач по фильтру finished.
+## Получить список задач по фильтру finished.
+### Запрос:
+GET /tasks.json/filter=finished
+### Тело запроса:
+```json
+{
+  "id": "1",
+  "privated": "false",
+  "description": "написать контроллеры",
+  "dueDate": "03.04.1994",
+  "steps": {
+      "id": "1",
+      "taskId": "1",
+      "description": "написать контроллер",
+      "finished": "false"
+    },
+  "finished": "true"
+  }
+```
 
-Значения могут быть равными true или false
+### Ответ сервера
+  Статусы:
+  * **200** - Запрос прошел удачно
+  * **401** - Не авторизирован
+  * **403** - Нет прав доступа
+  * **404** - Запрос некорректен
 
-@Get /tasks/1.json?finished=true
+### Тело ответа без ошибки:
+```json
+{  
+  "meta":{
+    "code": "200",
+    "status": "success",
+  },
+"data":{
+        "id": "1",
+        "privated": "false",
+        "description": "написать контроллеры",
+        "dueDate": "03.04.1994",
+        "steps": {
+          "id": "1",
+          "taskId": "1",
+          "description": "написать контроллер",
+          "finished": "false"
+        },
+        "finished": "true"
+        }
+}
+```
+### Тело ответа с ошибкой:
+```json
+{
+  "meta":{
+    "code": 401,
+    "status":"error",
+    "message": "description error",
+  }
+}
+```
+
+## Получить список по дате.
+
+### Запрос:
+GET /tasks.json/filter=dueDate
+### Тело запроса:
 ```json
 {
   "id": "1",
@@ -171,96 +335,51 @@ PUT /tasks/1
   "description": "написать контроллеры",
   "dueDate": "03.04.1994",
   "steps": {
-    "id": "1",
-    "taskId": "1",
-    "description": "написать контроллер",
-    "finished": "false"
+      "id": "1",
+      "taskId": "1",
+      "description": "написать контроллер",
+      "finished": "false"
+    },
+  "finished": "false"
+  }
+```
+
+### Ответ сервера
+  Статусы:
+  * **200** - Запрос прошел удачно
+  * **401** - Не авторизирован
+  * **403** - Нет прав доступа
+  * **404** - Запрос некорректен
+
+### Тело ответа без ошибки:
+```json
+{  
+  "meta":{
+    "code": "200",
+    "status": "success",
   },
-  "finished": "true"
+"data":{
+        "id": "1",
+        "privated": "true",
+        "description": "написать контроллеры",
+        "dueDate": "03.04.1994",
+        "steps": {
+          "id": "1",
+          "taskId": "1",
+          "description": "написать контроллер",
+          "finished": "false"
+        },
+        "finished": "false"
+        }
 }
 ```
-
-### Получить список по дате.
-
-@Get /tasks/1.json?dueData=03.04.1994
+### Тело ответа с ошибкой:
 ```json
 {
-  "id": "1",
-  "privated": "true",
-  "description": "написать контроллеры",
-  "dueDate": "03.04.1994",
-  "steps": {
-    "id": "1",
-    "taskId": "1",
-    "description": "написать контроллер",
-    "finished": "false"
-  },
-  "finished": "true"
-}
-```
-
-
-## Сущность Step
-
-### Добавить шаг задачи
-
-@Post task/1/steps
-{
-  description;
-}
-```json
-{
-  "userId": "1",
-  "taskId": "1",
-  "stepId": "1"
-}
-```
-
-### Получить имеющиеся шаги выполнения задач
-
-@Get task/1/step/1.json
-```json
-{
-  "id": "1",
-  "taskId": "1",
-  "description": "написать контроллер",
-  "finished": "false"
-}
-```
-
-### Получить шаги по фильтру finished.
-
-Значения могут быть равными true или false
-
-@Get task/1/step/1.json?finished=true
-```json
-{
-  "id": "1",
-  "taskId": "1",
-  "description": "написать контроллер",
-  "finished": "false"
-}
-```
-
-### Удалить шаг
-
-@Delete task/1/step/1
-```json
-{
-  "userId": "1",
-  "taskId": "1",
-  "stepId": "1"
-}
-```
-
-### Обновить шаг
-
-@Put task/1/step/1
-```json
-{
-  "id": "1",
-  "taskId": "1",
-  "description": "написать контроллер",
-  "finished": "false"
+  "meta":{
+    "code": "401",
+    "status":"error",
+    "message": "description error",
+  }
 }
 ```
