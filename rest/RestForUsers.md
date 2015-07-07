@@ -2,17 +2,18 @@
 ## Получить сведения о пользователе по его id
 ```
 #!html
-Get: api/v1/user/1.json?authToken=1234n45n
+GET: user/1
+auth_token:1234n45n
 ```
 
 
 ### Ответ сервера
 #### Статусы
 * **200** - Запрос прошел удачно
-* **401** - Не авторизирован
+* **401** - Не авторизован
 * **403** - Нет прав доступа
 
-####Пример ответа без ошибок
+####Пример ответа без ошибок в формате json
 ```json
 {  
     "meta":{
@@ -20,10 +21,8 @@ Get: api/v1/user/1.json?authToken=1234n45n
       "status": "success",
     },
     "data":{
-
         "authData": {
             "email": "named@example.com",
-            "passwordHash": "aasdwqeqwea",
           },
           "PersonInfo": {
             "firstName": "Big",
@@ -43,7 +42,7 @@ Get: api/v1/user/1.json?authToken=1234n45n
 ```
 
 
-#### Пример ответа с ошибкой
+#### Пример ответа с ошибкой в формате json
 ```json
 {
   "meta":{
@@ -54,11 +53,11 @@ Get: api/v1/user/1.json?authToken=1234n45n
 }
 ```
 
-<<<<<<< HEAD
-## Удаление пользователя по id
+## Удаление пользователя по id 
 ```
 #!html
-DELETE: /user/1.json?authToken=1T2O3K4E5N
+DELETE: user/1
+auth_token:1T2O3K4E5N
 ```
 
 
@@ -70,7 +69,7 @@ DELETE: /user/1.json?authToken=1T2O3K4E5N
 * **400** - Пользователя не существует
 * **403** - Не хватает привилегий на это
 
-#### Пример ответа без ошибки
+#### Пример ответа без ошибки в формате json
 
 ```
 #!json
@@ -78,17 +77,11 @@ DELETE: /user/1.json?authToken=1T2O3K4E5N
     "meta": {
         "code": "200",
         "status": "success"
-    },
-    "data": {
-        "id": "1",
-        "email": "mail@example.com"
     }
 }
 ```
-После удаления сервер возвращает id удаленного пользователя и его email.
 
-
-#### Пример ответа с ошибкой
+#### Пример ответа с ошибкой в формате json
 
 ```
 #!json
@@ -114,7 +107,8 @@ DELETE: /user/1.json?authToken=1T2O3K4E5N
 
 * **AuthorizationException** - ошибка доступа
 * **UserNotFoundException** - пользователь не найден
-* **PermissionsException** - не хватает привелегий
+* **PermissionsException** - не хватает привилегий
+
 =======
 
 
@@ -122,11 +116,12 @@ DELETE: /user/1.json?authToken=1T2O3K4E5N
 ## Обновление данных пользователя
 ```
 #!html
-POST: api/v1/user/1.json?authToken=1234n45n
+POST: user/1
+authToken: 1234n45n
 ```
 
 
-###Пример тела запроса
+###Пример тела запроса в формате json
 ```json
 {
       "authData": {
@@ -156,7 +151,7 @@ POST: api/v1/user/1.json?authToken=1234n45n
 * **401** - Не авторизирован
 * **403** - Нет прав доступа
 
-####Пример ответа без ошибок
+####Пример ответа без ошибок в формате json
 ```json
 {  
     "meta":{
@@ -166,7 +161,7 @@ POST: api/v1/user/1.json?authToken=1234n45n
 }
 ```
 
-#### Пример ответа с ошибкой
+#### Пример ответа с ошибкой в формате json
 ```json
 {
   "meta":{
@@ -193,4 +188,3 @@ POST: api/v1/user/1.json?authToken=1234n45n
   }
 }
 ```
->>>>>>> 4dd34fb8fa19c27ce20780f426e6c8a9fdbf0d16
