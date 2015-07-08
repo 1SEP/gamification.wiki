@@ -2,7 +2,7 @@
 ## Получить сведения о пользователе
 ```
 #!html
-Get: api/v1/user/1.json?authToken=1T2O3K4E5N
+Get: user/1.json?authToken=1T2O3K4E5N
 ```
 
 
@@ -56,7 +56,7 @@ Get: api/v1/user/1.json?authToken=1T2O3K4E5N
 ## Обновление данных пользователя
 ```
 #!html
-POST: api/v1/user/1.json?authToken=1234n45n
+POST: user/1.json?authToken=1234n45n
 ```
 
 ###Пример тела запроса
@@ -131,7 +131,7 @@ POST: api/v1/user/1.json?authToken=1234n45n
 ```
 #!html
 DELETE:
-api/v1/user/1.json?authToken=1T2O3K4E5N
+user/1.json?authToken=1T2O3K4E5N
 ```
 
 
@@ -189,5 +189,8 @@ api/v1/user/1.json?authToken=1T2O3K4E5N
 * **UserNotFoundException** - пользователь не найден
 * **PermissionsException** - не хватает привилегий
 
+<<<<<<< HEAD
 
 =======
+=======
+>>>>>>> bb9f8fd3e50adc25e6a06bacb6d2b409389f474d
