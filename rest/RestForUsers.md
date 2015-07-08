@@ -53,7 +53,8 @@ auth_token:1234n45n
 }
 ```
 
-## Удаление пользователя по id 
+
+## Удаление пользователя по id
 ```
 #!html
 DELETE: user/1
@@ -71,8 +72,7 @@ auth_token:1T2O3K4E5N
 
 #### Пример ответа без ошибки в формате json
 
-```
-#!json
+```json
 {
     "meta": {
         "code": "200",
@@ -83,8 +83,7 @@ auth_token:1T2O3K4E5N
 
 #### Пример ответа с ошибкой в формате json
 
-```
-#!json
+```json
 {
     "meta": {
         "code": "401",
@@ -116,7 +115,7 @@ auth_token:1T2O3K4E5N
 ## Обновление данных пользователя
 ```
 #!html
-POST: user/1
+PUT: user/1
 authToken: 1234n45n
 ```
 
@@ -169,7 +168,8 @@ authToken: 1234n45n
     "status":"error",
     "message": "description error",
   },
-  "authData": {
+  "data": {
+    "authData": {
       "email": "named@example.com",
     },
     "PersonInfo": {
@@ -186,5 +186,6 @@ authToken: 1234n45n
       "photo":"URL path"
     },
   }
+ }
 }
 ```
