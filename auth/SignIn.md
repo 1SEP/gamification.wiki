@@ -6,10 +6,10 @@ POST: /sign_in
 email: named@example.com
 password: 1488228FYM
 ```
-Пример тело запроса отсутствует
+Пример тела запроса отсутствует
 
 ####Примечание
-**password** - не захешированный пароль, который в дальнейшем хешируеться и сравнивается с хешпаролем хранящимся в **passwordHash** сущности authData.
+**password** - не захешированный пароль, который в дальнейшем хешируеться и сравнивается с хешпаролем хранящимся в **passwordHash** сущности [authData](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-authdata).
 
 
 

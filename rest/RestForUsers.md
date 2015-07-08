@@ -8,7 +8,7 @@ auth_token: 1T2O3K4E5N
 
 ### Ответ сервера в формате json
 
-В ответе передаються все поля сущностей [User](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-user), [PersonInfo](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-authdata), [Post](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-post)  описанных в файле [Models](https://github.com/1SEP/gamification/wiki/Models).
+В ответе передаются все поля сущностей [User](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-user), [PersonInfo](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-authdata), [Post](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-post)  описанных в файле [Models](https://github.com/1SEP/gamification/wiki/Models).
 
 #### Статусы
 * **200** - Запрос прошел удачно
@@ -53,7 +53,7 @@ auth_token: 1T2O3K4E5N
 }
 ```
 * **You are not logged in** - попытка получения данных без авторизации
-* **User with <id> is not found** - пользователь с запрашиваемым id не может быть найден
+* **User with ID is not found** - пользователь с запрашиваемым id не может быть найден
 * **You do not have permissions** - не хватает привилегий
 * **Syntax error** - синтаксическая ошибка в запросе
 
@@ -134,7 +134,7 @@ auth_token: 1234n45n
 Поле "message" может принимать следующие варианты значений:
 
 * **You are not logged in** - попытка изменения без авторизации
-* **User with <id> is not found** - пользователь с запрашиваемым id не может быть найден
+* **User with ID is not found** - пользователь с запрашиваемым id не может быть найден
 * **You do not have permissions** - не хватает привилегий
 * **Syntax error** - синтаксическая ошибка в запросе
 
@@ -195,7 +195,7 @@ auth_token: 1T2O3K4E5N
 Поле "message" может принимать следующие варианты значений:
 
 * **You are not logged in** - попытка изменения без авторизации
-* **User with <id> is not found** - пользователь с запрашиваемым id не может быть найден
+* **User with ID is not found** - пользователь с запрашиваемым id не может быть найден
 * **You do not have permissions** - не хватает привилегий
 * **Syntax error** - синтаксическая ошибка в запросе
 
@@ -205,12 +205,3 @@ auth_token: 1T2O3K4E5N
 * **AuthorizationException** - ошибка доступа
 * **UserNotFoundException** - пользователь не найден
 * **PermissionsException** - не хватает привилегий
-<<<<<<< HEAD
-=======
-
-<<<<<<< HEAD
-
-=======
-=======
->>>>>>> bb9f8fd3e50adc25e6a06bacb6d2b409389f474d
->>>>>>> 2d460ba2c0d3d9c0b6d463f89f72003e0341ae5f
