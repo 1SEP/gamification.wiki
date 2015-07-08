@@ -2,13 +2,17 @@
 ## Получить сведения о пользователе
 ```
 #!html
-Get: user/1.json?authToken=1T2O3K4E5N
+GET: user/1.json
+auth_token: 1T2O3K4E5N
 ```
 
+### Ответ сервера в формате json
 
-### Ответ сервера
+В ответе передаються все поля сущностей [User](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-user), [PersonInfo](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-authdata), [Post](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-post)  описанных в файле [Models](https://github.com/1SEP/gamification/wiki/Models).
+
 #### Статусы
 * **200** - Запрос прошел удачно
+* **400** - Синтаксическая ошибка
 * **401** - Не авторизирован
 * **403** - Нет прав доступа
 
@@ -20,11 +24,6 @@ Get: user/1.json?authToken=1T2O3K4E5N
       "status": "success",
     },
     "data":{
-
-        "authData": {
-            "email": "named@example.com",
-            "passwordHash": "aasdwqeqwea",
-          },
           "PersonInfo": {
             "firstName": "Big",
             "lastName": "Russian",
@@ -35,6 +34,7 @@ Get: user/1.json?authToken=1T2O3K4E5N
               "name": "Big Russian Boss",
               "description": "very good job",
             },
+            "rating": "6.66",
             "role":"user",
             "photo":"URL path"
           },
@@ -52,39 +52,42 @@ Get: user/1.json?authToken=1T2O3K4E5N
   }
 }
 ```
+* **You are not logged in** - попытка получения данных без авторизации
+* **User with <id> is not found** - пользователь с запрашиваемым id не может быть найден
+* **You do not have permissions** - не хватает привилегий
+* **Syntax error** - синтаксическая ошибка в запросе
 
-## Обновление данных пользователя
+# Обновление данных пользователя
 ```
 #!html
-POST: user/1.json?authToken=1234n45n
+PUT: user/1.json
+auth_token: 1234n45n
 ```
 
 ###Пример тела запроса
 ```json
 {
-      "authData": {
-          "email": "named@example.com",
-        },
         "PersonInfo": {
           "firstName": "Big",
           "lastName": "Russian",
           "patronymic": "Boss",
           "birthday": "10.02.1987",
           "posts": {
-            "id": 6,
             "name": "Big Russian Boss",
             "description": "very good job",
           },
-          "role":"user",
-          "photo":"URL path"
+          "rating": "2.34",
+          "role": "user",
+          "photo":" URL path"
         },
   }
 }
 ```
 
-### Ответ сервера
+### Ответ сервера в формате json
 #### Статусы
 * **200** - Запрос прошел удачно
+* **400** - Синтаксическая ошибка
 * **401** - Не авторизирован
 * **403** - Нет прав доступа
 
@@ -95,8 +98,26 @@ POST: user/1.json?authToken=1234n45n
       "code": "200",
       "status": "success",
     },
+    "data":{
+      "PersonInfo": {
+        "firstName": "Big",
+        "lastName": "Russian",
+        "patronymic": "Boss",
+        "birthday": "10.02.1987",
+        "posts": {
+          "id": 6,
+          "name": "Big Russian Boss",
+          "description": "very good job",
+        },
+        "rating": "2.34",
+        "role":"user",
+        "photo":"URL path"
+      },
+    }
 }
 ```
+
+В случае успешного обновления клиенту посылаються обратно данные, которые он изменил
 
 #### Пример ответа с ошибкой
 ```json
@@ -106,36 +127,34 @@ POST: user/1.json?authToken=1234n45n
     "status":"error",
     "message": "description error",
   },
-  "authData": {
-      "email": "named@example.com",
-    },
-    "PersonInfo": {
-      "firstName": "Big",
-      "lastName": "Russian",
-      "patronymic": "Boss",
-      "birthday": "10.02.1987",
-      "posts": {
-        "id": 6,
-        "name": "Big Russian Boss",
-        "description": "very good job",
-      },
-      "role":"user",
-      "photo":"URL path"
-    },
-  }
+"data": "AuthorizationException"
 }
 ```
 
+Поле "message" может принимать следующие варианты значений:
 
-## Удаление пользователя
+* **You are not logged in** - попытка изменения без авторизации
+* **User with <id> is not found** - пользователь с запрашиваемым id не может быть найден
+* **You do not have permissions** - не хватает привилегий
+* **Syntax error** - синтаксическая ошибка в запросе
+
+Поле "data" может принимать следующие варианты значений:
+
+* **AuthorizationException** - ошибка доступа
+* **UserNotFoundException** - пользователь не найден
+* **PermissionsException** - не хватает привилегий
+
+
+
+# Удаление пользователя
 ```
 #!html
-DELETE:
-user/1.json?authToken=1T2O3K4E5N
+DELETE: user/1
+auth_token: 1T2O3K4E5N
 ```
 
 
-### Ответ сервера
+### Ответ сервера в формате json
 #### Статусы
 
 * **200** - Запись удалена
@@ -145,8 +164,7 @@ user/1.json?authToken=1T2O3K4E5N
 
 #### Пример ответа без ошибки
 
-```
-#!json
+```json
 {
     "meta": {
         "code": "200",
@@ -163,8 +181,7 @@ user/1.json?authToken=1T2O3K4E5N
 
 #### Пример ответа с ошибкой
 
-```
-#!json
+```json
 {
     "meta": {
         "code": "401",
@@ -175,17 +192,16 @@ user/1.json?authToken=1T2O3K4E5N
 }
 ```
 
-Поле "code" может принимать три значения: "401" и "400", "403".
-
 Поле "message" может принимать следующие варианты значений:
 
 * **You are not logged in** - попытка изменения без авторизации
 * **User with <id> is not found** - пользователь с запрашиваемым id не может быть найден
 * **You do not have permissions** - не хватает привилегий
+* **Syntax error** - синтаксическая ошибка в запросе
+
 
 Поле "data" может принимать следующие варианты значений:
 
 * **AuthorizationException** - ошибка доступа
 * **UserNotFoundException** - пользователь не найден
 * **PermissionsException** - не хватает привилегий
-
