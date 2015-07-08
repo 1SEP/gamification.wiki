@@ -205,3 +205,12 @@ auth_token: 1T2O3K4E5N
 * **AuthorizationException** - ошибка доступа
 * **UserNotFoundException** - пользователь не найден
 * **PermissionsException** - не хватает привилегий
+<<<<<<< HEAD
+=======
+
+<<<<<<< HEAD
+
+=======
+=======
+>>>>>>> bb9f8fd3e50adc25e6a06bacb6d2b409389f474d
+>>>>>>> 2d460ba2c0d3d9c0b6d463f89f72003e0341ae5f

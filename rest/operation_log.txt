@@ -355,3 +355,32 @@ clients terminated :4
 dumps serviced :0
 dumps reported :0
 [8328:6460:0708/145424:VERBOSE1:crash_service_main.cc(88)] Session end. return code is 0
+[8936:7584:0708/145801:VERBOSE1:crash_service_main.cc(68)] Session start. cmdline is [--reporter-url=http://54.249.141.255:1127/post --application-name=Atom --v=1]
+[8936:7584:0708/145801:VERBOSE1:crash_service.cc(133)] window handle is 001304BC
+[8936:7584:0708/145801:VERBOSE1:crash_service.cc(279)] pipe name is \\.\pipe\Atom Crash Service
+dumps at 
+[8936:7584:0708/145801:VERBOSE1:crash_service.cc(283)] checkpoint is crash_checkpoint.txt
+server is http://54.249.141.255:1127/post
+maximum 128 reports/day
+reporter is atom-shell-crash-service
+[8936:7584:0708/145801:VERBOSE1:crash_service_main.cc(83)] Ready to process crash requests
+[8936:3748:0708/145801:VERBOSE1:crash_service.cc(313)] client start. pid = 7672
+[8936:3748:0708/145804:VERBOSE1:crash_service.cc(313)] client start. pid = 9132
+[8900:8576:0708/145804:VERBOSE1:crash_service_main.cc(68)] Session start. cmdline is [--reporter-url=http://54.249.141.255:1127/post --application-name=Atom --v=1]
+[8900:8576:0708/145804:VERBOSE1:crash_service.cc(133)] window handle is 00140446
+[8900:8576:0708/145804:VERBOSE1:crash_service.cc(279)] pipe name is \\.\pipe\Atom Crash Service
+dumps at 
+[8900:8576:0708/145804:VERBOSE1:crash_service.cc(283)] checkpoint is crash_checkpoint.txt
+server is http://54.249.141.255:1127/post
+maximum 128 reports/day
+reporter is atom-shell-crash-service
+[8900:8576:0708/145804:ERROR:crash_service.cc(290)] could not start dumper
+[8936:5292:0708/145902:VERBOSE1:crash_service.cc(321)] client end. pid = 9132
+[8936:5292:0708/145902:VERBOSE1:crash_service.cc(321)] client end. pid = 7672
+[8936:5292:0708/145903:VERBOSE1:crash_service.cc(342)] zero clients. exiting
+[8936:7584:0708/145903:VERBOSE1:crash_service.cc(480)] session ending..
+[8936:7584:0708/145903:VERBOSE1:crash_service.cc(485)] clients connected :2
+clients terminated :2
+dumps serviced :0
+dumps reported :0
+[8936:7584:0708/145903:VERBOSE1:crash_service_main.cc(88)] Session end. return code is 0
