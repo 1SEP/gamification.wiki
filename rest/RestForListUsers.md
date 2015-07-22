@@ -95,18 +95,18 @@ auth_token: 12324r52hj4hb5h
 
 ```
 #!html
-GET: users.json?first_name=<Имя> & last_name=<фамилия> & patronymic=<отчество>
+GET: users/by_name.json?first_name=<Имя> & last_name=<фамилия> & patronymic=<отчество>
 ```
 
 ## Ответ сервера в формате json
 
-В ответе передаються все поля сущностей [User](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-user), [PersonInfo](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-authdata), [Post](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-post)  описанных в файле [Models](https://github.com/1SEP/gamification/wiki/Models).
+В ответе передаются все поля сущностей [User](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-user), [PersonInfo](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-authdata), [Post](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-post)  описанных в файле [Models](https://github.com/1SEP/gamification/wiki/Models).
 ### Коды ответа сервера
 * **200** - Запрос прошел удачно
 * **400** - синтаксическая ошибка
 * **403** - не авторизован
 * **404** - Не найдено
-* **500** - Запрос не поддерживаеться
+* **500** - Запрос не поддерживается
 
 ### Ответ сервера с ошибкой
 
@@ -181,18 +181,18 @@ GET: users.json?first_name=<Имя> & last_name=<фамилия> & patronymic=<�
 
 ```
 #!html
-GET: users.json?post=<пост>
+GET: users/by_post.json?post=<пост>
 ```
 
 ## Ответ сервера в формате json
 
-В ответе передаються все поля сущностей [User](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-user), [PersonInfo](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-authdata), [Post](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-post)  описанных в файле [Models](https://github.com/1SEP/gamification/wiki/Models).
+В ответе передаются все поля сущностей [User](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-user), [PersonInfo](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-authdata), [Post](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-post)  описанных в файле [Models](https://github.com/1SEP/gamification/wiki/Models).
 ### Коды ответа сервера
 * **200** - Запрос прошел удачно
 * **400** - синтаксическая ошибка
 * **403** - не авторизован
 * **404** - Не найдено
-* **500** - Запрос не поддерживаеться
+* **500** - Запрос не поддерживается
 
 ### Ответ сервера с ошибкой
 
@@ -263,18 +263,18 @@ GET: users.json?post=<пост>
 
 ```
 #!html
-GET: users.json?sort = rating
+GET: users/sorted_by_rating.json
 ```
 
 ## Ответ сервера в формате json
 
-В ответе передаються все поля сущностей [User](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-user), [PersonInfo](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-authdata), [Post](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-post)  описанных в файле [Models](https://github.com/1SEP/gamification/wiki/Models).
+В ответе передаются все поля сущностей [User](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-user), [PersonInfo](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-authdata), [Post](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-post)  описанных в файле [Models](https://github.com/1SEP/gamification/wiki/Models).
 
 ### Коды ответа сервера
 * **200** - Запрос прошел удачно
 * **400** - синтаксическая ошибка
 * **403** - не авторизован
-* **500** - Запрос не поддерживаеться
+* **500** - Запрос не поддерживается
 
 ### Ответ сервера с ошибкой
 
@@ -344,7 +344,7 @@ GET: users.json?sort = rating
 
 ```
 #!html
-GET: users.json?sort=name
+GET: users/sorted_by_abc.json
 ```
 
 ## Ответ сервера в формате json
