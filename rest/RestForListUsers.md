@@ -12,7 +12,54 @@ auth_token: 12324r52hj4hb5h
 
 
 ## Ответ сервера в формате json
-В ответе передаються все поля сущностей [User](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-user), [PersonInfo](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-authdata), [Post](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-post)  описанных в файле [Models](https://github.com/1SEP/gamification/wiki/Models).
+#### Сущность User
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор пользователя       |
+| `personInfo`        | PersonInfo           | Информация о пользователе        |
+| `tasks`             | List of Task         | Список задач                     |
+
+##### Сущность PersonInfo
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `firstName`         | String               | Имя                              |
+| `lastName`          | String               | Фамилия                          |
+| `rating`            | double               | Рейтинг пользователя в системе   |
+| `birthday`          | String               | Дата рождения пользователя       |
+| `posts`             | List of Post         | Должности                        |
+| `role`              | String               | Роль ползователя в системе       |
+| `photo`             | URL                  | URL-адрес аватара                |
+
+##### Сущность Post
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор должности          |
+| `name`              | String               | Название должности               |
+| `description`       | String               | Описание                         |
+
+##### Сущность Task
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор задачи             |
+| `privated`          | boolean              | Метка о приватности задачи       |
+| `description`       | String               | Описание задачи                  |
+| `dueDate`           | Date                 | До какого числа следует выполнить|
+| `steps`             | List of Step         | Шаги выполнения                  |
+| `finished`          | boolean              | Метка о завершении задачи        |
+
+##### Сущность Step
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор шага               |
+| `taskId`            | int                  | Идентификатор задачи             |
+| `description`       | String               | Описание шага                    |
+| `finished`          | boolean              | Метка о завершении шага          |
+
 
 ### Коды ответа сервера
 * **200** - Запрос прошел удачно
@@ -47,46 +94,41 @@ auth_token: 12324r52hj4hb5h
 
 ### Ответ сервера без ошибки
 
+
 ```json
-{
-    "meta": {
-        "code": "200",
-        "status": "success"
+{  
+    "meta":{
+      "code": "200",
+      "status": "success",
     },
-    "data": [
-        {
-              "PersonInfo": {
-                "firstName": "Big",
-                "lastName": "Russian",
-                "patronymic": "Boss",
-                "birthday": "10.02.1987",
-                "posts": {
-                  "id": 1,
-                  "name": "Big Russian Boss",
-                  "description": "very good job",
-                },
-                "rating": "6.66",
-                "role":"user",
-                "photo":"URL path"
-              },
-        },
-        {
-              "PersonInfo": {
-                "firstName": "Bigest",
-                "lastName": "Russian",
-                "patronymic": "Boss of Bosses",
-                "birthday": "10.02.1987",
-                "posts": {
-                  "id": 2,
-                  "name": "Big Russian Boss",
-                  "description": "very good job",
-                },
-                "rating": "6.66",
-                "role":"admin",
-                "photo":"URL path"
-              },
-          }
-    ]
+    "data":[{
+          "PersonInfo": {
+            "firstName": "Big",
+            "lastName": "Russian",
+            "birthday": "10.02.1987",
+            "posts": {
+              "id": 6,
+              "name": "Big Russian Boss",
+              "description": "very good job",
+            },
+            "rating": "6.66",
+            "role":"user",
+            "photo":"URL path",
+            "tasks":[{
+              "id": "1",
+              "privated": "true",
+              "description": "написать контроллеры",
+              "dueDate": "03.04.1994",
+              "steps":[ {
+                  "id": "1",
+                  "taskId": "1",
+                  "description": "написать контроллер",
+                  "finished": "false"
+                } ],
+              "finished": "true"
+              }]
+          },
+    }]
 }
 ```
 
@@ -95,12 +137,58 @@ auth_token: 12324r52hj4hb5h
 
 ```
 #!html
-GET: users/by_name.json?first_name=<Имя> & last_name=<фамилия> & patronymic=<отчество>
+GET: users/by_name.json?first_name=<Имя> & last_name=<фамилия>
 ```
 
 ## Ответ сервера в формате json
+#### Сущность User
 
-В ответе передаются все поля сущностей [User](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-user), [PersonInfo](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-authdata), [Post](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-post)  описанных в файле [Models](https://github.com/1SEP/gamification/wiki/Models).
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор пользователя       |
+| `personInfo`        | PersonInfo           | Информация о пользователе        |
+| `tasks`             | List of Task         | Список задач                     |
+
+##### Сущность PersonInfo
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `firstName`         | String               | Имя                              |
+| `lastName`          | String               | Фамилия                          |
+| `rating`            | double               | Рейтинг пользователя в системе   |
+| `birthday`          | String               | Дата рождения пользователя       |
+| `posts`             | List of Post         | Должности                        |
+| `role`              | String               | Роль ползователя в системе       |
+| `photo`             | URL                  | URL-адрес аватара                |
+
+##### Сущность Post
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор должности          |
+| `name`              | String               | Название должности               |
+| `description`       | String               | Описание                         |
+
+##### Сущность Task
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор задачи             |
+| `privated`          | boolean              | Метка о приватности задачи       |
+| `description`       | String               | Описание задачи                  |
+| `dueDate`           | Date                 | До какого числа следует выполнить|
+| `steps`             | List of Step         | Шаги выполнения                  |
+| `finished`          | boolean              | Метка о завершении задачи        |
+
+##### Сущность Step
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор шага               |
+| `taskId`            | int                  | Идентификатор задачи             |
+| `description`       | String               | Описание шага                    |
+| `finished`          | boolean              | Метка о завершении шага          |
+
 ### Коды ответа сервера
 * **200** - Запрос прошел удачно
 * **400** - синтаксическая ошибка
@@ -128,47 +216,39 @@ GET: users/by_name.json?first_name=<Имя> & last_name=<фамилия> & patro
 
 ### Ответ сервера без ошибки
 ```json
-{
-    "meta": {
-        "code": ""200,
-        "status": "success",
+{  
+    "meta":{
+      "code": "200",
+      "status": "success",
     },
-    "data":
-      [
-          {
-                "PersonInfo": {
-                  "firstName": "Big",
-                  "lastName": "Russian",
-                  "patronymic": "Boss",
-                  "birthday": "10.02.1987",
-                  "posts": {
-                    "id": 1,
-                    "name": "Big Russian Boss",
-                    "description": "very good job",
-                  },
-                  "rating": "6.66",
-                  "role":"user",
-                  "photo":"URL path"
-                },
-          }
-          {
-                  "PersonInfo": {
-                  "firstName": "Bigest",
-                  "lastName": "Russian",
-                  "patronymic": "Boss of Bosses",
-                  "birthday": "10.02.1987",
-                  "posts": {
-                    "id": 2,
-                    "name": "Big Russian Boss",
-                    "description": "very good job",
-                  },
-                  "rating": "6.66",
-                  "role":"admin",
-                  "photo":"URL path"
-                },
-            }
-      ]
-    }
+    "data":[{
+          "PersonInfo": {
+            "firstName": "Big",
+            "lastName": "Russian",
+            "birthday": "10.02.1987",
+            "posts": {
+              "id": 6,
+              "name": "Big Russian Boss",
+              "description": "very good job",
+            },
+            "rating": "6.66",
+            "role":"user",
+            "photo":"URL path",
+            "tasks":[{
+              "id": "1",
+              "privated": "true",
+              "description": "написать контроллеры",
+              "dueDate": "03.04.1994",
+              "steps":[ {
+                  "id": "1",
+                  "taskId": "1",
+                  "description": "написать контроллер",
+                  "finished": "false"
+                } ],
+              "finished": "true"
+              }]
+          },
+    }]
 }
 ```
 ##### Примечание
@@ -185,8 +265,56 @@ GET: users/by_post.json?post=<пост>
 ```
 
 ## Ответ сервера в формате json
+#### Сущность User
 
-В ответе передаются все поля сущностей [User](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-user), [PersonInfo](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-authdata), [Post](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-post)  описанных в файле [Models](https://github.com/1SEP/gamification/wiki/Models).
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор пользователя       |
+| `personInfo`        | PersonInfo           | Информация о пользователе        |
+| `tasks`             | List of Task         | Список задач                     |
+
+##### Сущность PersonInfo
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `firstName`         | String               | Имя                              |
+| `lastName`          | String               | Фамилия                          |
+| `rating`            | double               | Рейтинг пользователя в системе   |
+| `birthday`          | String               | Дата рождения пользователя       |
+| `posts`             | List of Post         | Должности                        |
+| `role`              | String               | Роль ползователя в системе       |
+| `photo`             | URL                  | URL-адрес аватара                |
+
+##### Сущность Post
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор должности          |
+| `name`              | String               | Название должности               |
+| `description`       | String               | Описание                         |
+
+##### Сущность Task
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор задачи             |
+| `privated`          | boolean              | Метка о приватности задачи       |
+| `description`       | String               | Описание задачи                  |
+| `dueDate`           | Date                 | До какого числа следует выполнить|
+| `steps`             | List of Step         | Шаги выполнения                  |
+| `finished`          | boolean              | Метка о завершении задачи        |
+
+##### Сущность Step
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор шага               |
+| `taskId`            | int                  | Идентификатор задачи             |
+| `description`       | String               | Описание шага                    |
+| `finished`          | boolean              | Метка о завершении шага          |
+
+
+
 ### Коды ответа сервера
 * **200** - Запрос прошел удачно
 * **400** - синтаксическая ошибка
@@ -214,47 +342,39 @@ GET: users/by_post.json?post=<пост>
 
 ### Ответ сервера без ошибки
 ```json
-{
-    "meta": {
-        "code": ""200,
-        "status": "success",
+{  
+    "meta":{
+      "code": "200",
+      "status": "success",
     },
-    "data":
-      [
-          {
-                "PersonInfo": {
-                  "firstName": "Big",
-                  "lastName": "Russian",
-                  "patronymic": "Boss",
-                  "birthday": "10.02.1987",
-                  "posts": {
-                    "id": 1,
-                    "name": "Big Russian Boss",
-                    "description": "very good job",
-                  },
-                  "rating": "6.66",
-                  "role":"user",
-                  "photo":"URL path"
-                },
-          }
-          {
-                  "PersonInfo": {
-                  "firstName": "Bigest",
-                  "lastName": "Russian",
-                  "patronymic": "Boss of Bosses",
-                  "birthday": "10.02.1987",
-                  "posts": {
-                    "id": 1,
-                    "name": "Big Russian Boss",
-                    "description": "very good job",
-                  },
-                  "rating": "6.66",
-                  "role":"admin",
-                  "photo":"URL path"
-                },
-            }
-      ]
-    }
+    "data":[{
+          "PersonInfo": {
+            "firstName": "Big",
+            "lastName": "Russian",
+            "birthday": "10.02.1987",
+            "posts": {
+              "id": 6,
+              "name": "Big Russian Boss",
+              "description": "very good job",
+            },
+            "rating": "6.66",
+            "role":"user",
+            "photo":"URL path",
+            "tasks":[{
+              "id": "1",
+              "privated": "true",
+              "description": "написать контроллеры",
+              "dueDate": "03.04.1994",
+              "steps":[ {
+                  "id": "1",
+                  "taskId": "1",
+                  "description": "написать контроллер",
+                  "finished": "false"
+                } ],
+              "finished": "true"
+              }]
+          },
+    }]
 }
 ```
 
@@ -268,7 +388,54 @@ GET: users/sorted_by_rating.json
 
 ## Ответ сервера в формате json
 
-В ответе передаются все поля сущностей [User](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-user), [PersonInfo](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-authdata), [Post](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-post)  описанных в файле [Models](https://github.com/1SEP/gamification/wiki/Models).
+#### Сущность User
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор пользователя       |
+| `personInfo`        | PersonInfo           | Информация о пользователе        |
+| `tasks`             | List of Task         | Список задач                     |
+
+##### Сущность PersonInfo
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `firstName`         | String               | Имя                              |
+| `lastName`          | String               | Фамилия                          |
+| `rating`            | double               | Рейтинг пользователя в системе   |
+| `birthday`          | String               | Дата рождения пользователя       |
+| `posts`             | List of Post         | Должности                        |
+| `role`              | String               | Роль ползователя в системе       |
+| `photo`             | URL                  | URL-адрес аватара                |
+
+##### Сущность Post
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор должности          |
+| `name`              | String               | Название должности               |
+| `description`       | String               | Описание                         |
+
+##### Сущность Task
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор задачи             |
+| `privated`          | boolean              | Метка о приватности задачи       |
+| `description`       | String               | Описание задачи                  |
+| `dueDate`           | Date                 | До какого числа следует выполнить|
+| `steps`             | List of Step         | Шаги выполнения                  |
+| `finished`          | boolean              | Метка о завершении задачи        |
+
+##### Сущность Step
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор шага               |
+| `taskId`            | int                  | Идентификатор задачи             |
+| `description`       | String               | Описание шага                    |
+| `finished`          | boolean              | Метка о завершении шага          |
+
 
 ### Коды ответа сервера
 * **200** - Запрос прошел удачно
@@ -294,50 +461,41 @@ GET: users/sorted_by_rating.json
 
 ### Ответ сервера без ошибки
 ```json
-{
-    "meta": {
-        "code": "200",
-        "status": "success",
+{  
+    "meta":{
+      "code": "200",
+      "status": "success",
     },
-    "data":
-      [
-          {
-                "PersonInfo": {
-                  "firstName": "Big",
-                  "lastName": "Russian",
-                  "patronymic": "Boss",
-                  "birthday": "10.02.1987",
-                  "posts": {
-                    "id": 1,
-                    "name": "Big Russian Boss",
-                    "description": "very good job",
-                  },
-                  "rating": "6.66",
-                  "role":"user",
-                  "photo":"URL path"
-                },
-          }
-          {
-                "PersonInfo": {
-                  "firstName": "Bigest",
-                  "lastName": "Russian",
-                  "patronymic": "Boss of Bosses",
-                  "birthday": "10.02.1987",
-                  "posts": {
-                    "id": 2,
-                    "name": "Big Russian Boss",
-                    "description": "very good job",
-                  },
-                  "rating": "6.00",
-                  "role":"admin",
-                  "photo":"URL path"
-                },
-            }
-      ]
-    }
+    "data":[{
+          "PersonInfo": {
+            "firstName": "Big",
+            "lastName": "Russian",
+            "birthday": "10.02.1987",
+            "posts": {
+              "id": 6,
+              "name": "Big Russian Boss",
+              "description": "very good job",
+            },
+            "rating": "6.66",
+            "role":"user",
+            "photo":"URL path",
+            "tasks":[{
+              "id": "1",
+              "privated": "true",
+              "description": "написать контроллеры",
+              "dueDate": "03.04.1994",
+              "steps":[ {
+                  "id": "1",
+                  "taskId": "1",
+                  "description": "написать контроллер",
+                  "finished": "false"
+                } ],
+              "finished": "true"
+              }]
+          },
+    }]
 }
 ```
-
 
 # Получение отсортированного в алфавитном порядке списка пользователей
 
@@ -348,8 +506,53 @@ GET: users/sorted_by_abc.json
 ```
 
 ## Ответ сервера в формате json
+#### Сущность User
 
-В ответе передаються все поля сущностей [User](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-user), [PersonInfo](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-authdata), [Post](https://github.com/1SEP/gamification/wiki/Models#%D0%A1%D1%83%D1%89%D0%BD%D0%BE%D1%81%D1%82%D1%8C-post)  описанных в файле [Models](https://github.com/1SEP/gamification/wiki/Models).
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор пользователя       |
+| `personInfo`        | PersonInfo           | Информация о пользователе        |
+| `tasks`             | List of Task         | Список задач                     |
+
+##### Сущность PersonInfo
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `firstName`         | String               | Имя                              |
+| `lastName`          | String               | Фамилия                          |
+| `rating`            | double               | Рейтинг пользователя в системе   |
+| `birthday`          | String               | Дата рождения пользователя       |
+| `posts`             | List of Post         | Должности                        |
+| `role`              | String               | Роль ползователя в системе       |
+| `photo`             | URL                  | URL-адрес аватара                |
+
+##### Сущность Post
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор должности          |
+| `name`              | String               | Название должности               |
+| `description`       | String               | Описание                         |
+
+##### Сущность Task
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор задачи             |
+| `privated`          | boolean              | Метка о приватности задачи       |
+| `description`       | String               | Описание задачи                  |
+| `dueDate`           | Date                 | До какого числа следует выполнить|
+| `steps`             | List of Step         | Шаги выполнения                  |
+| `finished`          | boolean              | Метка о завершении задачи        |
+
+##### Сущность Step
+
+| Параметр            | Тип                  | Описание                         |
+| -------------       | ---------------------|----------------------------------|
+| `id`                | int                  | Идентификатор шага               |
+| `taskId`            | int                  | Идентификатор задачи             |
+| `description`       | String               | Описание шага                    |
+| `finished`          | boolean              | Метка о завершении шага          |
 
 ### Коды ответа сервера
 * **200** - Запрос прошел удачно
@@ -376,46 +579,38 @@ GET: users/sorted_by_abc.json
 
 ### Ответ сервера без ошибки
 ```json
-{
-    "meta": {
-        "code": ""200,
-        "status": "success",
+{  
+    "meta":{
+      "code": "200",
+      "status": "success",
     },
-    "data":
-      [
-          {
-                "PersonInfo": {
-                  "firstName": "Big",
-                  "lastName": "Russian",
-                  "patronymic": "Boss",
-                  "birthday": "10.02.1987",
-                  "posts": {
-                    "id": 1,
-                    "name": "Big Russian Boss",
-                    "description": "very good job",
-                  },
-                  "rating": "6.66",
-                  "role":"user",
-                  "photo":"URL path"
-                },
-          }
-          {
-                  "PersonInfo": {
-                  "firstName": "Bigest",
-                  "lastName": "Russian",
-                  "patronymic": "Boss of Bosses",
-                  "birthday": "10.02.1987",
-                  "posts": {
-                    "id": 1,
-                    "name": "Big Russian Boss",
-                    "description": "very good job",
-                  },
-                  "rating": "6.66",
-                  "role":"admin",
-                  "photo":"URL path"
-                },
-            }
-      ]
-    }
+    "data":[{
+          "PersonInfo": {
+            "firstName": "Big",
+            "lastName": "Russian",
+            "birthday": "10.02.1987",
+            "posts": {
+              "id": 6,
+              "name": "Big Russian Boss",
+              "description": "very good job",
+            },
+            "rating": "6.66",
+            "role":"user",
+            "photo":"URL path",
+            "tasks":[{
+              "id": "1",
+              "privated": "true",
+              "description": "написать контроллеры",
+              "dueDate": "03.04.1994",
+              "steps":[ {
+                  "id": "1",
+                  "taskId": "1",
+                  "description": "написать контроллер",
+                  "finished": "false"
+                } ],
+              "finished": "true"
+              }]
+          },
+    }]
 }
 ```

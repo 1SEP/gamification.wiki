@@ -50,12 +50,12 @@ GET /tasks/1
   "privated": "true",
   "description": "написать контроллеры",
   "dueDate": "03.04.1994",
-  "steps": {
+  "steps":[ {
       "id": "1",
       "taskId": "1",
       "description": "написать контроллер",
       "finished": "false"
-    },
+    } ],
   "finished": "true"
   }
 ```
@@ -79,12 +79,12 @@ GET /tasks/1
         "privated": "true",
         "description": "написать контроллеры",
         "dueDate": "03.04.1994",
-        "steps": {
+        "steps": [{
           "id": "1",
           "taskId": "1",
           "description": "написать контроллер",
           "finished": "false"
-        },
+        }],
         "finished": "true"
         }
 }
@@ -106,7 +106,7 @@ GET /tasks/1
 GET /tasks.json/filter=privated
 ### Тело запроса:
 ```json
-{
+[{
   "id": "1",
   "privated": "true",
   "description": "написать контроллеры",
@@ -118,7 +118,7 @@ GET /tasks.json/filter=privated
       "finished": "false"
     },
   "finished": "false"
-  }
+  }]
 ```
 
 ### Ответ сервера
@@ -140,12 +140,12 @@ GET /tasks.json/filter=privated
         "privated": "true",
         "description": "написать контроллеры",
         "dueDate": "03.04.1994",
-        "steps": {
+        "steps": [{
           "id": "1",
           "taskId": "1",
           "description": "написать контроллер",
           "finished": "false"
-        },
+        }],
         "finished": "false"
         }
 }
@@ -166,22 +166,6 @@ GET /tasks.json/filter=privated
 ## Получить список задач по фильтру finished.
 ### Запрос:
 GET /tasks.json/filter=finished
-### Тело запроса:
-```json
-{
-  "id": "1",
-  "privated": "false",
-  "description": "написать контроллеры",
-  "dueDate": "03.04.1994",
-  "steps": {
-      "id": "1",
-      "taskId": "1",
-      "description": "написать контроллер",
-      "finished": "false"
-    },
-  "finished": "true"
-  }
-```
 
 ### Ответ сервера
   Статусы:
@@ -197,7 +181,7 @@ GET /tasks.json/filter=finished
     "code": "200",
     "status": "success",
   },
-"data":{
+"data":[{
         "id": "1",
         "privated": "false",
         "description": "написать контроллеры",
@@ -209,7 +193,7 @@ GET /tasks.json/filter=finished
           "finished": "false"
         },
         "finished": "true"
-        }
+        }]
 }
 ```
 ### Тело ответа с ошибкой:
@@ -227,22 +211,6 @@ GET /tasks.json/filter=finished
 
 ### Запрос:
 GET /tasks.json/filter=dueDate
-### Тело запроса:
-```json
-{
-  "id": "1",
-  "privated": "true",
-  "description": "написать контроллеры",
-  "dueDate": "03.04.1994",
-  "steps": {
-      "id": "1",
-      "taskId": "1",
-      "description": "написать контроллер",
-      "finished": "false"
-    },
-  "finished": "false"
-  }
-```
 
 ### Ответ сервера
   Статусы:
@@ -258,20 +226,21 @@ GET /tasks.json/filter=dueDate
     "code": "200",
     "status": "success",
   },
-"data":{
+"data":[{
         "id": "1",
         "privated": "true",
         "description": "написать контроллеры",
         "dueDate": "03.04.1994",
-        "steps": {
+        "steps": [{
           "id": "1",
           "taskId": "1",
           "description": "написать контроллер",
           "finished": "false"
-        },
+        }],
         "finished": "false"
-        }
+        }]
 }
+
 ```
 ### Тело ответа с ошибкой:
 ```json
@@ -294,12 +263,12 @@ PUT /tasks/1
   "privated": "true",
   "description": "написать контроллеры",
   "dueDate": "03.04.1994",
-  "steps": {
+  "steps": [{
       "id": "1",
       "taskId": "1",
       "description": "написать контроллер",
       "finished": "false"
-    },
+    }],
   "finished": "true"
 }
 ```
